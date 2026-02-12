@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nuestro Tiempo 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  color:white;
+  text-align:center;
+  font-family:'Dancing Script',cursive;
+  background:linear-gradient(135deg,#fce4ec,#f06292,#d81b60);
+  overflow:hidden;
+}
+
+/* Corazones flotando */
+body::before{
+  content:"💖 💕 💗 💘 💞";
+  position:absolute;
+  font-size:3em;
+  animation:flotar 10s linear infinite;
+  opacity:.3;
+}
+
+@keyframes flotar{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-100vh);}
+}
+
+h1{
+  font-size:3.5em;
+  margin-bottom:20px;
+  text-shadow:0 0 20px pink;
+}
+
+.contador{
+  font-size:2em;
+  background:rgba(255,255,255,.15);
+  padding:30px;
+  border-radius:25px;
+}
+audio{display:none;}
+</style>
+</head>
+
+<body>
+
+<h1>👑 Nuestro Amor ⏳💖</h1>
+
+<div class="contador" id="tiempo"></div>
+
+<!-- Música nueva -->
+<audio id="musicaContador" autoplay loop>
+  <source src="Die With A Smile.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* CONTADOR */
+const inicio=new Date("2024-06-22T00:00:00");
+
+function actualizar(){
+  const ahora=new Date();
+  let diff=ahora-inicio;
+
+  const segundos=Math.floor(diff/1000)%60;
+  const minutos=Math.floor(diff/1000/60)%60;
+  const horas=Math.floor(diff/1000/60/60)%24;
+  const dias=Math.floor(diff/1000/60/60/24);
+
+  const años=Math.floor(dias/365);
+  const meses=Math.floor((dias%365)/30);
+  const diasRest=dias-((años*365)+(meses*30));
+
+  document.getElementById("tiempo").innerHTML=`
+    ${años} años 💖 <br>
+    ${meses} meses 💕 <br>
+    ${diasRest} días 💗 <br>
+    ${horas} horas 💘 <br>
+    ${minutos} minutos 💞 <br>
+    ${segundos} segundos 💓
+  `;
+}
+
+setInterval(actualizar,1000);
+actualizar();
+
+/* MUSICA AUTO */
+const musica=document.getElementById("musicaContador");
+
+window.addEventListener("load",()=>{
+  musica.volume=0.4;
+
+  musica.play().catch(()=>{
+    document.body.addEventListener("click",()=>{
+      musica.play();
+    },{once:true});
+  });
+});
+</script>
+
+</body>
+</html>
